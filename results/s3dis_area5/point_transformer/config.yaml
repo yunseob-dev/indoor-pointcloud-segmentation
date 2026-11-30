@@ -1,0 +1,16 @@
+model: point_transformer
+num_classes: 13
+dataset: s3dis
+class_schema: s3dis
+model_kwargs:
+  in_channels: 9
+train:
+  epochs: 30
+  lr: 0.001
+  batch_size: 16
+  seed: 0
+  scheduler: cosine
+  num_workers: 12
+data:
+  num_points: 4096
+  test_area: 5

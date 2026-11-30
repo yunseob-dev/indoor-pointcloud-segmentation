@@ -1,0 +1,64 @@
+recipe: model=pointnet2 dataset=s3dis class_schema=s3dis num_classes=13 in_channels=9 epochs=30 lr=0.001 batch_size=16 seed=0 scheduler=cosine num_workers=12 num_points=4096 test_area=5
+s3dis split: test_area=5
+s3dis files: [('ply_data_all_0.h5', 1000), ('ply_data_all_1.h5', 1000), ('ply_data_all_2.h5', 1000), ('ply_data_all_3.h5', 1000), ('ply_data_all_4.h5', 1000), ('ply_data_all_5.h5', 1000), ('ply_data_all_6.h5', 1000), ('ply_data_all_7.h5', 1000), ('ply_data_all_8.h5', 1000), ('ply_data_all_9.h5', 1000), ('ply_data_all_10.h5', 1000), ('ply_data_all_11.h5', 1000), ('ply_data_all_12.h5', 1000), ('ply_data_all_13.h5', 1000), ('ply_data_all_14.h5', 1000), ('ply_data_all_15.h5', 1000), ('ply_data_all_16.h5', 1000), ('ply_data_all_17.h5', 1000), ('ply_data_all_18.h5', 1000), ('ply_data_all_19.h5', 1000), ('ply_data_all_20.h5', 1000), ('ply_data_all_21.h5', 1000), ('ply_data_all_22.h5', 1000), ('ply_data_all_23.h5', 585)]
+blocks: train=16733 val=6852
+epoch   1/30  train_loss 0.6714  mIoU 0.3792  acc 0.8136  epoch_sec 512.8000
+epoch   2/30  train_loss 0.4729  mIoU 0.4166  acc 0.8215  epoch_sec 479.0000
+epoch   3/30  train_loss 0.4080  mIoU 0.4458  acc 0.8367  epoch_sec 486.6000
+epoch   4/30  train_loss 0.3610  mIoU 0.4496  acc 0.8421  epoch_sec 487.3000
+epoch   5/30  train_loss 0.3279  mIoU 0.4409  acc 0.8222  epoch_sec 478.2000
+epoch   6/30  train_loss 0.2992  mIoU 0.4656  acc 0.8409  epoch_sec 476.5000
+epoch   7/30  train_loss 0.2752  mIoU 0.4732  acc 0.8392  epoch_sec 470.5000
+epoch   8/30  train_loss 0.2547  mIoU 0.4748  acc 0.8472  epoch_sec 478.3000
+epoch   9/30  train_loss 0.2348  mIoU 0.4854  acc 0.8465  epoch_sec 588.5000
+epoch  10/30  train_loss 0.2202  mIoU 0.4932  acc 0.8473  epoch_sec 552.7000
+epoch  11/30  train_loss 0.2013  mIoU 0.4986  acc 0.8516  epoch_sec 477.8000
+epoch  12/30  train_loss 0.1872  mIoU 0.5105  acc 0.8548  epoch_sec 481.5000
+epoch  13/30  train_loss 0.1783  mIoU 0.5168  acc 0.8524  epoch_sec 471.2000
+epoch  14/30  train_loss 0.1637  mIoU 0.4986  acc 0.8488  epoch_sec 465.8000
+epoch  15/30  train_loss 0.1523  mIoU 0.5031  acc 0.8441  epoch_sec 468.4000
+epoch  16/30  train_loss 0.1423  mIoU 0.5091  acc 0.8591  epoch_sec 464.8000
+epoch  17/30  train_loss 0.1314  mIoU 0.5099  acc 0.8542  epoch_sec 462.3000
+epoch  18/30  train_loss 0.1252  mIoU 0.5103  acc 0.8541  epoch_sec 462.8000
+epoch  19/30  train_loss 0.1167  mIoU 0.5086  acc 0.8491  epoch_sec 464.0000
+epoch  20/30  train_loss 0.1078  mIoU 0.5103  acc 0.8571  epoch_sec 464.3000
+epoch  21/30  train_loss 0.1018  mIoU 0.5147  acc 0.8562  epoch_sec 463.1000
+epoch  22/30  train_loss 0.0972  mIoU 0.5134  acc 0.8535  epoch_sec 462.0000
+epoch  23/30  train_loss 0.0915  mIoU 0.5108  acc 0.8521  epoch_sec 458.0000
+epoch  24/30  train_loss 0.0871  mIoU 0.5122  acc 0.8533  epoch_sec 459.4000
+epoch  25/30  train_loss 0.0835  mIoU 0.5139  acc 0.8564  epoch_sec 458.5000
+epoch  26/30  train_loss 0.0810  mIoU 0.5119  acc 0.8549  epoch_sec 458.2000
+epoch  27/30  train_loss 0.0789  mIoU 0.5096  acc 0.8524  epoch_sec 457.1000
+epoch  28/30  train_loss 0.0769  mIoU 0.5139  acc 0.8552  epoch_sec 457.2000
+epoch  29/30  train_loss 0.0760  mIoU 0.5129  acc 0.8553  epoch_sec 458.7000
+epoch  30/30  train_loss 0.0756  mIoU 0.5161  acc 0.8555  epoch_sec 461.8000
+best mIoU = 0.5168
+last epoch: {'mIoU': 0.5161233502649607, 'acc': 0.8555345596518352}
+  IoU[ceiling] = 0.9130  (union 7657740 points)
+  IoU[floor] = 0.9699  (union 6743489 points)
+  IoU[wall] = 0.7313  (union 6894152 points)
+  IoU[beam] = 0.0000  (union 202899 points)
+  IoU[column] = 0.1048  (union 405397 points)
+  IoU[window] = 0.5111  (union 545984 points)
+  IoU[door] = 0.1625  (union 785692 points)
+  IoU[table] = 0.6887  (union 1408856 points)
+  IoU[chair] = 0.7479  (union 865931 points)
+  IoU[sofa] = 0.3375  (union 115121 points)
+  IoU[bookcase] = 0.5847  (union 2297641 points)
+  IoU[board] = 0.4854  (union 258326 points)
+  IoU[clutter] = 0.4728  (union 3939101 points)
+best epoch: {'mIoU': 0.5168115733832016, 'acc': 0.8523965402437245}
+  IoU[ceiling] = 0.9055  (union 7676265 points)
+  IoU[floor] = 0.9711  (union 6765582 points)
+  IoU[wall] = 0.7341  (union 6737284 points)
+  IoU[beam] = 0.0000  (union 188238 points)
+  IoU[column] = 0.1210  (union 395531 points)
+  IoU[window] = 0.4941  (union 576438 points)
+  IoU[door] = 0.2333  (union 967013 points)
+  IoU[table] = 0.6708  (union 1445105 points)
+  IoU[chair] = 0.7306  (union 844710 points)
+  IoU[sofa] = 0.2993  (union 115498 points)
+  IoU[bookcase] = 0.5633  (union 2260758 points)
+  IoU[board] = 0.5260  (union 263572 points)
+  IoU[clutter] = 0.4696  (union 3972406 points)
+done

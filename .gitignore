@@ -1,0 +1,14 @@
+# 데이터셋과 학습 산출물
+datas/
+runs/
+
+# wandb 로컬 실행 캐시
+wandb/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,28 @@
+[project]
+name = "pcseg"
+version = "0.1.0"
+description = "포인트클라우드 시맨틱 세그멘테이션 모델 4종(PointNet/PointNet++/DGCNN/Point Transformer) 구현과 S3DIS 비교"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "torch>=2.2", "pyyaml>=6.0", "h5py>=3.10"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+wandb = ["wandb>=0.17"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+markers = [
+    "slow: 수 초 이상 걸리는 학습 테스트 (-m 'not slow'로 제외)",
+    "gpu: GPU가 있어야 도는 테스트 (기본 스킵)",
+]
+
+[tool.ruff]
+line-length = 100

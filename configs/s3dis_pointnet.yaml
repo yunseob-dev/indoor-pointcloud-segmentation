@@ -1,0 +1,27 @@
+# S3DIS Area5 4종 비교 — 4종은 `model`만 다르고 나머지 조건은 전부 같다.
+# 비교가 이 실험의 산출물이라, 다른 필드가 하나라도 어긋나면 비교가 조용히 무효가 된다.
+#
+# 참고치: PointNet ~41 mIoU. **목표치가 아니다.**
+#   공개 수치는 레시피도 아키텍처도 우리 것이 아니다 — 우리 PointNet은 conv가 한 층 적고
+#   T-Net이 꺼져 있다. 절대 대조 대신 상대 판정(README의
+#   판정 기준 P1/P2/P3)을 쓴다. 이 숫자를 목표로 읽고 미달을 구현 버그로 결론내면 정확히
+#   거꾸로 가는 것이다.
+#
+# 학습 레시피는 튜닝하지 않는다 — 클래스 가중치도 추가 증강도 넣지 않는다(공개 구성이
+# 균등 가중이고, 전처리본은 6:9 채널이 좌표 파생이라 증강하면 좌표 쌍이 어긋난다).
+model: pointnet
+num_classes: 13
+dataset: s3dis
+class_schema: s3dis
+model_kwargs:
+  in_channels: 9      # XYZ + RGB + 방 정규화 좌표 (공개 수치의 표준 입력)
+train:
+  epochs: 30      # GPU 실측 기준 4종 합계 약 18.8시간 (PT 1,099 s/에폭)
+  lr: 0.001
+  batch_size: 16
+  seed: 0
+  scheduler: cosine   # 상수 lr은 에폭 간 진동이 모델 간 차이보다 크다
+  num_workers: 12     # 코어 24개. 4로는 워커가 GPU를 못 먹인다(GPU 1~25%, 워커 4개 전부 CPU 98%)
+data:
+  num_points: 4096    # 전처리본 고정값 — 바꾸면 데이터셋이 즉시 멈춘다
+  test_area: 5

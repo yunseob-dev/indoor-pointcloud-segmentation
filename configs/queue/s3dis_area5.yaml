@@ -1,0 +1,11 @@
+# S3DIS Area5 4종 비교 큐. 실행 순서 = 해석 순서다 —
+# 앞의 둘(PointNet·DGCNN)이 P1을 통과하면 뒤 둘의 이탈 용의자가 좁혀진다.
+# 학습 설정은 각 config가 SSOT다. 이 파일은 레시피를 갖지 않는다.
+data: datas/s3dis
+out_root: runs
+wandb: false
+runs:
+  - {name: s3dis_pointnet,          config: configs/s3dis_pointnet.yaml}
+  - {name: s3dis_dgcnn,             config: configs/s3dis_dgcnn.yaml}
+  - {name: s3dis_pointnet2,         config: configs/s3dis_pointnet2.yaml}
+  - {name: s3dis_point_transformer, config: configs/s3dis_point_transformer.yaml}
