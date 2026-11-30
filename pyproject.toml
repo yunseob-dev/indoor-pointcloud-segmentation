@@ -7,6 +7,7 @@ dependencies = ["numpy>=1.26", "scipy>=1.11", "torch>=2.2", "pyyaml>=6.0", "h5py
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.6"]
+viz = ["matplotlib>=3.8"]
 wandb = ["wandb>=0.17"]
 
 [build-system]

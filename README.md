@@ -3,6 +3,8 @@
 포인트클라우드 시맨틱 세그멘테이션 백본 4종을 순수 PyTorch로 구현하고, S3DIS Area5에서
 **같은 조건으로** 학습해 비교한 저장소입니다.
 
+![정답과 Point Transformer 예측 — S3DIS Area 5 office_1](docs/images/rotation.gif)
+
 | 모델 | 논문 | 구현 |
 |---|---|---|
 | PointNet | Qi et al., CVPR 2017 | `src/pcseg/models/pointnet_seg.py` |
@@ -30,8 +32,32 @@ RTX 4090, 30에폭, Adam lr 0.001 + cosine, batch 16, 블록당 4,096점, 9채�
 참고 공개치는 목표가 아닙니다. 아키텍처를 줄인 부분과 입력 파이프라인 차이는
 [`docs/RESULTS.md`](docs/RESULTS.md)에 있습니다.
 
-클래스별 IoU, 에폭별 추이, 관찰과 해석은 [`docs/RESULTS.md`](docs/RESULTS.md)에, 런별
+![에폭별 검증 mIoU](docs/images/miou_curves.png)
+
+바닥·천장은 PointNet도 이미 0.9 이상을 맞히고, 아키텍처 개선은 문·의자·소파처럼 지역
+기하를 봐야 구분되는 클래스에서 나옵니다. beam은 모든 모델에서 거의 0입니다(균등 가중
+손실에서 가장 희소한 클래스).
+
+![클래스별 IoU](docs/images/class_iou.png)
+
+학습에 쓰지 않은 Area 5의 방 하나(office_1)를 네 모델로 예측한 결과입니다. 천장은 방 안이
+보이도록 숨겼습니다. 천장에 매달린 조명(정답은 clutter, 회색)을 앞의 세 모델은 ceiling(하늘색)으로
+칠하고, 오른쪽 위의 문(주황색)은 Point Transformer만 제대로 잡습니다.
+
+![입력 · 정답 · 모델별 예측 — S3DIS Area 5 office_1](docs/images/predictions.png)
+
+관찰과 해석은 [`docs/RESULTS.md`](docs/RESULTS.md)에, 런별
 `config.yaml`·`metrics.csv`·`train.log`는 [`results/s3dis_area5/`](results/s3dis_area5/)에 있습니다.
+그래프는 `scripts/plot_results.py`로, 예측 이미지와 GIF는 학습한 체크포인트로
+`scripts/render_predictions.py`를 돌려 다시 만들 수 있습니다(체크포인트는 저장소에 넣지 않았습니다).
+
+```bash
+uv run --extra viz python scripts/plot_results.py
+```
+
+```bash
+uv run --extra viz python scripts/render_predictions.py --room Area_5_office_1 --ckpt "runs/s3dis_{model}/best.pt" --gif docs/images/rotation.gif
+```
 
 ## 설치
 
