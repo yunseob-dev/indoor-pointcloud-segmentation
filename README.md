@@ -27,7 +27,7 @@ S3DIS Area 5에서 동일 조건으로 학습·비교한 저장소.
 
 - **환경**: RTX 4090, 30 epoch, Adam lr 0.001 + cosine, batch 16
 - **입력**: 블록당 4,096점, 9채널 (xyz + rgb + 정규화 좌표)
-- 참고 공개치는 재현 목표가 아님 — 아키텍처 축소·파이프라인 차이는 [`docs/RESULTS.md`](docs/RESULTS.md) 참조
+- 참고 공개치는 재현 목표가 아님 — 아키텍처 축소·파이프라인 차이는 [`docs/REPORT.md`](docs/REPORT.md) 참조
 
 ![에폭별 검증 mIoU](docs/images/miou_curves.png)
 
@@ -44,7 +44,7 @@ S3DIS Area 5에서 동일 조건으로 학습·비교한 저장소.
 
 ![입력 · 정답 · 모델별 예측 — S3DIS Area 5 office_1](docs/images/predictions.png)
 
-상세 분석은 [`docs/RESULTS.md`](docs/RESULTS.md),
+연구 질문·실험 설계·논의·한계를 담은 보고서는 [`docs/REPORT.md`](docs/REPORT.md),
 런별 `config.yaml`·`metrics.csv`·`train.log`는 [`results/s3dis_area5/`](results/s3dis_area5/)에 있음.
 
 그래프와 예측 이미지는 아래 스크립트로 재생성 가능 (체크포인트는 저장소에 미포함):
